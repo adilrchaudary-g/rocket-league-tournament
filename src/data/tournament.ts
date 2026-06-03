@@ -35,9 +35,9 @@ export const PLAYERS = ['JalapenoPuna', 'yu5uf01', 'x6v1er'] as const
 export type PlayerName = (typeof PLAYERS)[number]
 
 export const PLAYER_INFO: Record<PlayerName, { display: string; car: string; carImg: string; role: string }> = {
-  JalapenoPuna: { display: 'JalapenoPuna', car: 'Octane', carImg: '/cars/octane.webp', role: 'The Engine / Closer' },
-  yu5uf01: { display: 'yu5uf01', car: 'Fennec', carImg: '/cars/fennec.webp', role: 'The Striker / Enforcer' },
-  x6v1er: { display: 'x6v1er', car: 'Jager 619', carImg: '/cars/jager.webp', role: 'The Chameleon / Playmaker' },
+  JalapenoPuna: { display: 'JalapenoPuna', car: 'Octane', carImg: '/cars/octane.jpg', role: 'The Engine / Closer' },
+  yu5uf01: { display: 'yu5uf01', car: 'Fennec', carImg: '/cars/fennec.jpg', role: 'The Striker / Enforcer' },
+  x6v1er: { display: 'x6v1er', car: 'Jager 619', carImg: '/cars/jager.jpg', role: 'The Chameleon / Playmaker' },
 }
 
 export const GAMES: Game[] = [
