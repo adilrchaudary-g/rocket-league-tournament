@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0d1b2a;
+  color: #c5cdd8;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d1b2a; }
+::-webkit-scrollbar-thumb { background: #1b3a5c; border-radius: 3px; }
+
+/* TRN-style card */
+.trn-card {
+  background: #132337;
+  border: 1px solid #1b3a5c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.trn-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #1b3a5c;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e8ecf1;
+}
+
+.trn-card-body {
+  padding: 18px;
+}
+
+/* Stat row in sidebar */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #1a2d44;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-label { font-size: 13px; color: #7b8a9e; }
+.stat-value { font-size: 14px; font-weight: 700; color: #e8ecf1; }
+
+/* Tab buttons - TRN style */
+.player-tab {
+  position: relative;
+  padding: 14px 28px;
+  border: none;
+  background: transparent;
+  color: #7b8a9e;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+  border-bottom: 3px solid transparent;
+}
+.player-tab:hover { color: #c5cdd8; }
+.player-tab.active {
+  color: #e8a624;
+  border-bottom-color: #e8a624;
+}
+
+/* Game result badges */
+.badge-win {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #1a4731;
+  color: #4ade80;
+}
+.badge-loss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #4a1a1a;
+  color: #f87171;
+}
+
+/* Recharts overrides */
+.recharts-default-tooltip {
+  background: #132337 !important;
+  border: 1px solid #1b3a5c !important;
+  border-radius: 6px !important;
+}
