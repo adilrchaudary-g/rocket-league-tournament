@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { PLAYERS, PLAYER_INFO, type PlayerName } from './data/tournament'
 import { PlayerPage } from './components/PlayerPage'
+import { TeamPage } from './components/TeamPage'
 import { LandingPage } from './components/LandingPage'
+
+type Tab = 'team' | PlayerName
 
 export default function App() {
   const [entered, setEntered] = useState(false)
-  const [tab, setTab] = useState<PlayerName>('JalapenoPuna')
+  const [tab, setTab] = useState<Tab>('team')
   const [dashVisible, setDashVisible] = useState(false)
 
   function handleEnter() {
@@ -32,19 +35,43 @@ export default function App() {
         top: 0,
         zIndex: 100,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', padding: '0 24px' }}>
-          <div
-            style={{ display: 'flex', alignItems: 'center', gap: 12, marginRight: 32, padding: '12px 0', cursor: 'pointer' }}
-            onClick={() => { setDashVisible(false); setTimeout(() => setEntered(false), 400) }}
-          >
-            <span style={{ fontSize: 22 }}>🏆</span>
-            <div>
-              <div style={{ fontSize: 16, fontWeight: 800, color: '#e8ecf1', letterSpacing: '0.02em' }}>Punah United</div>
-              <div style={{ fontSize: 10, color: '#e8a624', fontWeight: 600, letterSpacing: '0.06em' }}>SEASON 21 CHAMPIONS</div>
+        <div style={{ padding: '0 24px' }}>
+          {/* Top row: logo + record */}
+          <div style={{ display: 'flex', alignItems: 'center', paddingTop: 10, paddingBottom: 8 }}>
+            <div
+              style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
+              onClick={() => { setDashVisible(false); setTimeout(() => setEntered(false), 400) }}
+            >
+              <span style={{ fontSize: 22 }}>🏆</span>
+              <div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: '#e8ecf1', letterSpacing: '0.02em' }}>Punah United</div>
+                <div style={{ fontSize: 10, color: '#e8a624', fontWeight: 600, letterSpacing: '0.06em' }}>SEASON 21 CHAMPIONS</div>
+              </div>
+            </div>
+
+            <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{
+                display: 'flex', gap: 6, alignItems: 'center',
+                background: '#132337', border: '1px solid #1b3a5c',
+                borderRadius: 6, padding: '6px 14px',
+              }}>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#4ade80' }}>7W</span>
+                <span style={{ color: '#334155' }}>-</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#f87171' }}>2L</span>
+              </div>
             </div>
           </div>
 
-          <nav style={{ display: 'flex', gap: 0 }}>
+          {/* Tab row: Team main tab, then player tabs */}
+          <nav style={{ display: 'flex', gap: 0, borderTop: '1px solid #1b3a5c', marginTop: 2 }}>
+            <button
+              className={`player-tab ${tab === 'team' ? 'active' : ''}`}
+              onClick={() => setTab('team')}
+              style={{ fontFamily: 'Inter, sans-serif', fontWeight: 700 }}
+            >
+              Team Stats
+            </button>
+            <div style={{ width: 1, background: '#1b3a5c', margin: '8px 0' }} />
             {PLAYERS.map(p => (
               <button
                 key={p}
@@ -55,23 +82,11 @@ export default function App() {
               </button>
             ))}
           </nav>
-
-          <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{
-              display: 'flex', gap: 6, alignItems: 'center',
-              background: '#132337', border: '1px solid #1b3a5c',
-              borderRadius: 6, padding: '6px 14px',
-            }}>
-              <span style={{ fontSize: 13, fontWeight: 700, color: '#4ade80' }}>7W</span>
-              <span style={{ color: '#334155' }}>-</span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: '#f87171' }}>2L</span>
-            </div>
-          </div>
         </div>
       </header>
 
       <main key={tab}>
-        <PlayerPage player={tab} />
+        {tab === 'team' ? <TeamPage /> : <PlayerPage player={tab} />}
       </main>
     </div>
   )
