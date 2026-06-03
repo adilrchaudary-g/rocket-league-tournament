@@ -265,8 +265,18 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
           return (
             <div key={p} style={{
               background: '#132337', border: '1px solid #1b3a5c', borderRadius: 10,
-              padding: '16px 24px', textAlign: 'center', minWidth: 160,
+              padding: '16px 24px', textAlign: 'center', minWidth: 180,
             }}>
+              <img
+                src={info.carImg}
+                alt={info.car}
+                style={{
+                  width: 80, height: 80, objectFit: 'contain',
+                  margin: '0 auto 6px',
+                  display: 'block',
+                  filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.5)) drop-shadow(0 0 16px rgba(232,166,36,0.15))',
+                }}
+              />
               <div style={{ fontSize: 16, fontWeight: 800, color: '#e8ecf1', marginBottom: 2 }}>{info.display}</div>
               <div style={{ fontSize: 10, color: '#e8a624', fontWeight: 600, letterSpacing: '0.08em', marginBottom: 2 }}>{info.role}</div>
               <div style={{ fontSize: 10, color: '#334155', marginBottom: 10 }}>{info.car}</div>

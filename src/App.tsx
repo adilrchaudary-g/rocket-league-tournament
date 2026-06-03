@@ -77,7 +77,17 @@ export default function App() {
                 key={p}
                 className={`player-tab ${tab === p ? 'active' : ''}`}
                 onClick={() => setTab(p)}
+                style={{ display: 'flex', alignItems: 'center', gap: 8 }}
               >
+                <img
+                  src={PLAYER_INFO[p].carImg}
+                  alt={PLAYER_INFO[p].car}
+                  style={{
+                    width: 28, height: 28, objectFit: 'contain',
+                    filter: tab === p ? 'drop-shadow(0 0 6px rgba(232,166,36,0.5))' : 'brightness(0.7)',
+                    transition: 'filter 0.25s ease',
+                  }}
+                />
                 {PLAYER_INFO[p].display}
               </button>
             ))}

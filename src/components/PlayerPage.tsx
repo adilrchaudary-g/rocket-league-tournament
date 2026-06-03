@@ -72,7 +72,19 @@ export function PlayerPage({ player }: { player: PlayerName }) {
             background: 'linear-gradient(135deg, #1a3a5c, #0d2240)',
             padding: '20px 18px',
             textAlign: 'center',
+            position: 'relative',
+            overflow: 'hidden',
           }}>
+            <img
+              src={info.carImg}
+              alt={info.car}
+              style={{
+                width: 100, height: 100, objectFit: 'contain',
+                margin: '0 auto 8px',
+                display: 'block',
+                filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.5)) drop-shadow(0 0 20px rgba(232,166,36,0.2))',
+              }}
+            />
             <div style={{ fontSize: 22, fontWeight: 800, color: '#fff', marginBottom: 2 }}>{info.display}</div>
             <div style={{ fontSize: 12, color: ORANGE, fontWeight: 600, marginBottom: 4 }}>{info.role}</div>
             <div style={{ fontSize: 11, color: '#7b8a9e' }}>{info.car}</div>
